@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic same-day debit of $1.5M around the September 17, 2027 Same Day ACH limit change.",
+  "zone": "America/New_York",
+  "amount": "1500000.00",
+  "kind": "forward",
+  "direction": "debit",
+  "received_at": [
+    "2027-09-16T10:00:00-04:00",
+    "2027-09-17T10:00:00-04:00",
+    "2027-09-17T16:46:00-04:00"
+  ],
+  "expect": [
+    "2027-09-17T08:30:00-04:00",
+    "2027-09-17T13:00:00-04:00",
+    "2027-09-20T08:30:00-04:00"
+  ]
+}

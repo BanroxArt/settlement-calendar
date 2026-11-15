@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+type: software
+title: settlement-calendar
+abstract: >-
+  Federal Reserve business days, FedACH, Fedwire, NSS and FedNow operating
+  windows from the public schedules, cutoff-aware settlement times and T+N
+  dates, DST-correct from any timezone. Engineering checklist, not legal
+  advice.
+authors:
+  - family-names: Akopian
+    given-names: Art
+    affiliation: Banrox Inc.
+    email: opensource@banrox.com
+repository-code: https://github.com/BanroxArt/settlement-calendar
+license: MIT
+version: 0.1.0
+date-released: 2026-11-15
+keywords:
+  - ach
+  - same-day-ach
+  - fedwire
+  - fednow
+  - business-days
+  - settlement

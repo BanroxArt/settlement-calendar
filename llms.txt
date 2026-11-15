@@ -1,0 +1,31 @@
+# settlement-calendar
+
+> Federal Reserve business days, FedACH / Fedwire / NSS / FedNow operating windows from the public schedules, cutoff-aware settlement times and T+N dates, DST-correct from any timezone, in pure Python.
+
+`settlecal` models the Reserve Bank holiday calendar (OC 4 Appendix B 4.1 and the FRBservices.org holiday schedule), the FedACH processing schedule (six deadlines, same-day ACH windows and limits, the 3:00 a.m. ET banking day of receipt, effective-date windows, holiday processing gaps reproduced from the published 2026 table), Fedwire Funds and NSS hours and cutoffs, and FedNow's evening cycle-date rollover. It answers "when does this settle?" and "what is the last moment to send?" for an aware datetime in any timezone, and computes T+N dates on composable calendars. Business-day arithmetic jumps by weeks instead of walking. This is an engineering checklist, not legal advice.
+
+Built and maintained by Art Akopian, CEO of Banrox (https://banrox.com).
+
+## Docs
+
+- [README.md](https://github.com/BanroxArt/settlement-calendar/blob/main/README.md): Usage, the rails table, what is tested against which source, the sources list and the engineering-checklist disclaimer.
+- [docs/architecture.md](https://github.com/BanroxArt/settlement-calendar/blob/main/docs/architecture.md): Layers, the business-day jump algorithm, DST gap and fold handling, the derived FedACH holiday rule, settlement logic per OC 4 Appendix B, and readings of ambiguous text.
+- [docs/benchmarks.md](https://github.com/BanroxArt/settlement-calendar/blob/main/docs/benchmarks.md): Timeit measurements.
+- [SKILL.md](https://github.com/BanroxArt/settlement-calendar/blob/main/SKILL.md): Agent skill for answering settlement-time questions with this package.
+
+## Source
+
+- [holidays.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/holidays.py): Reserve Bank holiday rules, Saturday and Sunday observance.
+- [calendar.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/calendar.py): BusinessCalendar, add/sub/count/roll, composition with & and |.
+- [tz.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/tz.py): New York wall time to UTC, DST gap and fold rules.
+- [fedach.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/fedach.py): FedACH windows, processing gaps, same-day eligibility, settlement and latest receipt.
+- [fedwire.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/fedwire.py): Fedwire Funds business day and cutoffs; National Settlement Service windows.
+- [fednow.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/fednow.py): FedNow cycle date.
+- [tplus.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/tplus.py): T+N with a trade cutoff in any timezone.
+- [quote.py](https://github.com/BanroxArt/settlement-calendar/blob/main/src/settlecal/quote.py): Side-by-side settlement across rails.
+
+## Optional
+
+- [CHANGELOG](https://github.com/BanroxArt/settlement-calendar/blob/main/CHANGELOG.md): Notable changes.
+- [SECURITY](https://github.com/BanroxArt/settlement-calendar/blob/main/SECURITY.md): How to report a vulnerability.
+- [CONTRIBUTING](https://github.com/BanroxArt/settlement-calendar/blob/main/CONTRIBUTING.md): How to propose a change.

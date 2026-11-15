@@ -1,0 +1,18 @@
+{
+  "description": "Synthetic debit dated two banking days out: FedACH takes debits one banking day ahead only (OC 4 Appendix B 2.1).",
+  "zone": "America/Chicago",
+  "amount": "79.99",
+  "kind": "forward",
+  "direction": "debit",
+  "effective_date": "2026-12-28",
+  "received_at": [
+    "2026-12-23T09:00:00-06:00",
+    "2026-12-24T09:00:00-06:00",
+    "2026-12-27T19:30:00-06:00"
+  ],
+  "expect": [
+    "refused",
+    "2026-12-28T07:30:00-06:00",
+    "2026-12-28T07:30:00-06:00"
+  ]
+}

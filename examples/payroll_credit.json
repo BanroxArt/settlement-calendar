@@ -1,0 +1,20 @@
+{
+  "description": "Synthetic payroll credit file for Friday, Nov 27, 2026, sent from a Pacific-time office in Thanksgiving week.",
+  "zone": "America/Los_Angeles",
+  "amount": "18250.00",
+  "kind": "forward",
+  "direction": "credit",
+  "effective_date": "2026-11-27",
+  "received_at": [
+    "2026-11-24T09:00:00-08:00",
+    "2026-11-25T13:50:00-08:00",
+    "2026-11-26T23:10:00-08:00",
+    "2026-11-27T07:00:00-08:00"
+  ],
+  "expect": [
+    "2026-11-27T05:30:00-08:00",
+    "2026-11-27T05:30:00-08:00",
+    "2026-11-27T05:30:00-08:00",
+    "2026-11-27T10:00:00-08:00"
+  ]
+}
